@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anto cumple años</title>
+<meta name="claude:search" content="Invitación de cumpleaños interactiva y animada. Los textos y las fotos aparecen de a uno, y al final hay dos botones para confirmar o no la asistencia, que muestran una reacción con foto. Estilo póster festivo en azul fuerte, amarillo y rosa, con letras grandes condensadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#2340FF;--ink:#FFF8E6;--yel:#FFE14A;--pink:#FF8AD0;--dark:#0D1A66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.92;margin:0;text-transform:uppercase}
+.r{opacity:0;transform:translateY(28px) scale(.96);transition:opacity .6s ease,transform .7s cubic-bezier(.2,1.4,.4,1);transition-delay:var(--d,0s)}
+.r.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:520px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.hero h1{font-size:clamp(96px,30vw,150px);color:var(--yel)}
+.hero .l2{font-size:clamp(64px,20vw,104px);color:var(--ink)}
+.hero .l3{font-size:clamp(64px,20vw,104px);color:var(--pink)}
+.hero p{margin:14px 0 0;font-size:16px;opacity:.9;font-style:italic}
+.pol{background:#fff;padding:10px 10px 44px;box-shadow:0 14px 30px rgba(0,0,40,.35);position:relative}
+.pol img{display:block;width:100%;height:100%;object-fit:cover}
+.pol span{position:absolute;left:0;right:0;bottom:10px;color:#1a1a1a;font-weight:600;font-size:15px}
+.main-pic{width:min(84%,380px);aspect-ratio:1/1.12;rotate:-3deg}
+.main-pic .wrap{width:100%;height:100%;overflow:hidden}
+</style>
+<main>
+<section class="hero">
+<h1 class="r" style="--d:.1s">Anto</h1>
+<div class="big l2 r" style="--d:.5s">cumple</div>
+<div class="big l3 r" style="--d:.9s">años</div>
+<p class="r" style="--d:1.3s">Quiere festejar y quiere que vengas.</p>
+</section>
+
+<figure class="pol main-pic r" style="--d:1.7s;margin:0">
+<div class="wrap"><img src="img/heli.jpg" alt="Anto en un helicóptero haciendo pulgares arriba"></div>
+<span>Lista para despegar a los 29</span>
+</figure>
+
+<style>
+.info{width:100%;display:flex;flex-direction:column;gap:10px}
+.info .when{font-size:clamp(40px,12vw,60px);color:var(--yel)}
+.info .day{font-size:clamp(52px,16vw,84px)}
+.info .time{display:inline-block;align-self:center;background:var(--pink);color:var(--dark);font-size:clamp(36px,11vw,54px);padding:8px 18px 4px;rotate:2deg}
+.addr{margin-top:12px;background:var(--ink);color:var(--dark);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.addr .big{font-size:clamp(34px,10vw,48px)}
+.addr a{color:var(--bg);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:10px 0;display:inline-block}
+</style>
+<section class="info">
+<div class="big when r">Este viernes</div>
+<h2 class="day r">18 de diciembre</h2>
+<div class="big time r">¡a las 20 horas!</div>
+<div class="addr r">
+<div class="big">Paraguay 5367</div>
+<div style="font-weight:800;font-size:20px">Piso 2, depto A</div>
+<a href="https://www.google.com/maps/search/?api=1&query=Paraguay+5367,+Buenos+Aires" target="_blank" rel="noopener">Abrir en el mapa</a>
+</div>
+</section>
+
+<style>
+main{position:relative;z-index:1}
+.strip{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.fl{position:absolute;margin:0;width:clamp(78px,20vw,200px);animation:float 6s ease-in-out infinite}
+.fl img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:5px solid #fff;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,40,.35)}
+.fl:nth-child(1){left:-30px;top:16%;--rot:-10deg;animation-duration:6.5s}
+.fl:nth-child(2){right:-30px;top:46%;--rot:9deg;animation-duration:5.5s;animation-delay:-2s}
+.fl:nth-child(3){left:-30px;top:76%;--rot:-6deg;animation-duration:7s;animation-delay:-4s}
+@media(min-width:900px){.fl:nth-child(1){left:6vw}.fl:nth-child(2){right:6vw}.fl:nth-child(3){left:9vw}}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(var(--rot))}33%{transform:translate(8px,-14px) rotate(calc(var(--rot) + 4deg))}66%{transform:translate(-8px,8px) rotate(calc(var(--rot) - 3deg))}}
+</style>
+<section class="strip">
+<figure class="fl"><img class="r" src="img/gorro.jpg" alt="Anto con gorro al sol"></figure>
+<figure class="fl"><img class="r" src="img/remera.jpg" alt="Anto mostrando una remera"></figure>
+<figure class="fl"><img class="r" src="img/alfajor.jpg" alt="Anto con un alfajor"></figure>
+</section>
+
+<style>
+.rsvp{width:100%;display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.rsvp h2{font-size:clamp(48px,15vw,72px)}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:56px;padding:14px 22px}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.yes{background:var(--yel);color:var(--dark);font-family:Anton,Impact,sans-serif;font-size:40px;letter-spacing:.5px;padding:12px 22px 8px;box-shadow:0 6px 0 #c9a800;transition:transform .12s}
+.yes:active{transform:translateY(4px);box-shadow:0 2px 0 #c9a800}
+.no{background:transparent;color:var(--ink);border:2px solid rgba(255,248,230,.6);font-weight:600;font-size:16px}
+.yes.in{animation:pulse 1.6s ease-in-out 3s infinite}
+@keyframes pulse{50%{scale:1.05}}
+</style>
+<section class="rsvp">
+<h2 class="r">¿Venís?</h2>
+<button class="yes r" id="yes" type="button">Voy</button>
+<button class="no r" id="no" type="button">No puedo, perdón, soy re garca</button>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:24px;text-align:center;z-index:5;overflow:hidden auto;outline:none}
+.ov.on{display:flex;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:scale(1.06)}}
+.ov .pol{width:min(78vw,340px,44vh);aspect-ratio:1/1.1;z-index:2;flex-shrink:0}
+.ov .pol .wrap{width:100%;height:100%;overflow:hidden}
+.ov h2{font-size:clamp(46px,14vw,76px);z-index:2}
+.ov p{margin:0;font-size:18px;font-weight:600;max-width:340px;z-index:2}
+.ov button{z-index:2}
+#happy{background:var(--yel);color:var(--dark)}
+#happy .pol{rotate:3deg}
+#happy h2{color:var(--bg)}
+#sad{background:#4B5568;color:#EEF1F6}
+#sad .pol{rotate:-3deg;filter:saturate(.6)}
+#sad .pol img{filter:grayscale(.4)}
+.back{background:var(--dark);color:#fff;font-weight:700}
+.change{background:var(--yel);color:var(--dark);font-weight:800}
+.ghost{background:transparent;color:inherit;text-decoration:underline;min-height:44px;padding:8px}
+.wa{display:inline-flex;align-items:center;gap:10px;justify-content:center;background:var(--dark);color:#fff;font-weight:800;font-size:16px;white-space:nowrap;text-decoration:none;border-radius:999px;min-height:56px;padding:14px 22px;z-index:2;box-shadow:0 6px 0 rgba(13,26,102,.35)}
+.wa:focus-visible{outline:4px solid var(--bg);outline-offset:3px}
+.wa svg{width:22px;height:22px;flex:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.drop{position:absolute;top:-40px;width:2px;height:28px;background:rgba(220,230,255,.55);border-radius:2px;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style>
+<div class="ov" id="happy" role="dialog" aria-modal="true" aria-labelledby="ht" tabindex="-1">
+<canvas id="conf"></canvas>
+<figure class="pol" style="margin:0"><div class="wrap"><img src="img/feliz.jpg" alt="Anto gritando de felicidad"></div><span>En este preciso momento</span></figure>
+<h2 id="ht">¡Anto está feliz!</h2>
+<p>Te espera el viernes 18 a las 20 en Paraguay 5367, 2° A. Traé algo.</p>
+<a class="wa" href="https://wa.me/5491151256981?text=%C2%A1Hola!%20Voy%20al%20cumple%20de%20Anto%20el%20viernes%2018%20a%20las%2020%20%F0%9F%8E%89%20Soy%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Avisale igual por WhatsApp</a>
+<button class="ghost" type="button" data-close>Volver a la invitación</button>
+</div>
+<div class="ov" id="sad" role="dialog" aria-modal="true" aria-labelledby="st" tabindex="-1">
+<div id="rain"></div>
+<figure class="pol" style="margin:0"><div class="wrap"><img src="img/triste.jpg" alt="Anto triste haciendo puchero"></div><span>Destruida</span></figure>
+<h2 id="st">Anto está triste</h2>
+<p>Lo entiende. Pero no lo olvida.</p>
+<button class="change" type="button" id="change">Bueno, ok… voy</button>
+<button class="ghost" type="button" data-close>Volver a la invitación</button>
+</div>
+
+<script>
+{
+const els=[...document.querySelectorAll('.r')];
+let seq=0;
+const io=new IntersectionObserver(es=>{
+  for(const e of es){if(!e.isIntersecting)continue;const t=e.target;
+    if(!t.style.getPropertyValue('--d')){t.style.setProperty('--d',(seq*0.12)+'s');seq++}
+    t.classList.add('in');io.unobserve(t)}
+  setTimeout(()=>{seq=0},200)
+},{threshold:.15});
+setTimeout(()=>els.forEach(el=>io.observe(el)),100);
+
+const happy=document.getElementById('happy'),sad=document.getElementById('sad');
+let raf=0;
+function open(o){happy.classList.remove('on');sad.classList.remove('on');o.classList.add('on');document.body.style.overflow='hidden';
+  o.focus({preventScroll:true});o.scrollTop=0;
+  if(o===happy)confetti();else{cancelAnimationFrame(raf);rain()}}
+function close(){happy.classList.remove('on');sad.classList.remove('on');document.body.style.overflow='';cancelAnimationFrame(raf);document.getElementById('yes').focus()}
+document.getElementById('yes').addEventListener('click',()=>open(happy));
+document.getElementById('no').addEventListener('click',()=>open(sad));
+document.getElementById('change').addEventListener('click',()=>open(happy));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(happy.classList.contains('on')||sad.classList.contains('on')))close()});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){
+  if(reduce)return;
+  const c=document.getElementById('conf'),x=c.getContext('2d'),dpr=devicePixelRatio||1;
+  const W=c.clientWidth,H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.scale(dpr,dpr);
+  const cols=['#2340FF','#FF8AD0','#FF4A1C','#0D1A66','#ffffff'];
+  const ps=Array.from({length:160},()=>({x:Math.random()*W,y:-Math.random()*H,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6.28,vr:(Math.random()-.5)*.2,w:6+Math.random()*8,h:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  function f(t){x.clearRect(0,0,W,H);
+    for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y>H+20&&t-t0<4000){p.y=-10;p.x=Math.random()*W}
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+    if(t-t0<8000)raf=requestAnimationFrame(f)}
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(f);
+}
+function rain(){
+  const box=document.getElementById('rain');if(box.childElementCount||reduce)return;
+  box.innerHTML=Array.from({length:40},()=>`<i class="drop" style="left:${Math.random()*100}%;animation-duration:${(0.7+Math.random()*0.8).toFixed(2)}s;animation-delay:${(-Math.random()*2).toFixed(2)}s"></i>`).join('');
+}
+}
+</script>
+</body>
+</html>
