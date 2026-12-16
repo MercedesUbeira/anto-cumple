@@ -2,15 +2,31 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2340FF">
 <title>Anto cumple años</title>
+<!-- Vista previa al compartir el link (WhatsApp, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mercedesubeira.github.io/anto-cumple/">
+<meta property="og:title" content="¡ES MI CUMPLE! 🎉">
+<meta property="og:description" content="Apretá acá para ver la invitación">
+<meta property="og:image" content="https://mercedesubeira.github.io/anto-cumple/img/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anto sonriendo con gorro: ¡Es mi cumple! Apretá acá para ver la invitación">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Apretá acá para ver la invitación">
+
 <meta name="claude:search" content="Invitación de cumpleaños interactiva y animada. Los textos y las fotos aparecen de a uno, y al final hay dos botones para confirmar o no la asistencia, que muestran una reacción con foto. Estilo póster festivo en azul fuerte, amarillo y rosa, con letras grandes condensadas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#2340FF;--ink:#FFF8E6;--yel:#FFE14A;--pink:#FF8AD0;--dark:#0D1A66}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.92;margin:0;text-transform:uppercase}
 .r{opacity:0;transform:translateY(28px) scale(.96);transition:opacity .6s ease,transform .7s cubic-bezier(.2,1.4,.4,1);transition-delay:var(--d,0s)}
 .r.in{opacity:1;transform:none}
@@ -65,13 +81,20 @@ main{max-width:520px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-dire
 
 <style>
 main{position:relative;z-index:1}
-.strip{position:fixed;inset:0;pointer-events:none;z-index:-1}
-.fl{position:absolute;margin:0;width:clamp(78px,20vw,200px);animation:float 6s ease-in-out infinite}
+/* Celular: las tres fotos van en fila, dentro de la invitación, sin tapar texto */
+.strip{display:flex;justify-content:center;align-items:center;width:100%;padding:8px 0 4px;pointer-events:none}
+.fl{margin:0 -6px;width:min(33%,150px);animation:float 6s ease-in-out infinite}
 .fl img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:5px solid #fff;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,40,.35)}
-.fl:nth-child(1){left:-30px;top:16%;--rot:-10deg;animation-duration:6.5s}
-.fl:nth-child(2){right:-30px;top:46%;--rot:9deg;animation-duration:5.5s;animation-delay:-2s}
-.fl:nth-child(3){left:-30px;top:76%;--rot:-6deg;animation-duration:7s;animation-delay:-4s}
-@media(min-width:900px){.fl:nth-child(1){left:6vw}.fl:nth-child(2){right:6vw}.fl:nth-child(3){left:9vw}}
+.fl:nth-child(1){--rot:-10deg;animation-duration:6.5s}
+.fl:nth-child(2){--rot:6deg;animation-duration:5.5s;animation-delay:-2s;z-index:1;margin-top:-18px}
+.fl:nth-child(3){--rot:-4deg;animation-duration:7s;animation-delay:-4s}
+/* Compu: flotan a los costados */
+@media(min-width:900px){
+.strip{display:block;position:fixed;inset:0;padding:0;z-index:-1}
+.fl{position:absolute;margin:0;width:clamp(78px,20vw,200px)}
+.fl:nth-child(1){left:6vw;top:16%}
+.fl:nth-child(2){right:6vw;top:46%;margin:0}
+.fl:nth-child(3){left:9vw;top:76%}}
 @keyframes float{0%,100%{transform:translate(0,0) rotate(var(--rot))}33%{transform:translate(8px,-14px) rotate(calc(var(--rot) + 4deg))}66%{transform:translate(-8px,8px) rotate(calc(var(--rot) - 3deg))}}
 </style>
 <section class="strip">
@@ -85,7 +108,7 @@ main{position:relative;z-index:1}
 .rsvp h2{font-size:clamp(48px,15vw,72px)}
 button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:56px;padding:14px 22px}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-.yes{background:var(--yel);color:var(--dark);font-family:Anton,Impact,sans-serif;font-size:40px;letter-spacing:.5px;padding:12px 22px 8px;box-shadow:0 6px 0 #c9a800;transition:transform .12s}
+.yes{background:var(--yel);color:var(--dark);font-family:Anton,Impact,sans-serif;font-size:40px;letter-spacing:.5px;padding:12px 22px 8px;box-shadow:0 6px 0 #c9a800;transition:opacity .6s ease var(--d,0s),transform .12s}
 .yes:active{transform:translateY(4px);box-shadow:0 2px 0 #c9a800}
 .no{background:transparent;color:var(--ink);border:2px solid rgba(255,248,230,.6);font-weight:600;font-size:16px}
 .yes.in{animation:pulse 1.6s ease-in-out 3s infinite}
@@ -99,7 +122,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 </main>
 
 <style>
-.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:24px;text-align:center;z-index:5;overflow:hidden auto;outline:none}
+.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));text-align:center;z-index:5;overflow:hidden auto;overscroll-behavior:contain;outline:none}
 .ov.on{display:flex;animation:pop .35s ease}
 @keyframes pop{from{opacity:0;transform:scale(1.06)}}
 .ov .pol{width:min(78vw,340px,44vh);aspect-ratio:1/1.1;z-index:2;flex-shrink:0}
@@ -107,6 +130,13 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .ov h2{font-size:clamp(46px,14vw,76px);z-index:2}
 .ov p{margin:0;font-size:18px;font-weight:600;max-width:340px;z-index:2}
 .ov button{z-index:2}
+/* Celulares bajitos: foto más chica para que los botones entren sin scrollear */
+@media (max-height:740px){
+.ov{gap:10px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.ov .pol{width:min(78vw,340px,36vh);width:min(78vw,340px,36dvh);padding-bottom:36px}
+.ov .pol span{bottom:7px;font-size:14px}
+.ov h2{font-size:clamp(38px,11vw,60px)}
+.ov p{font-size:16px}}
 #happy{background:var(--yel);color:var(--dark)}
 #happy .pol{rotate:3deg}
 #happy h2{color:var(--bg)}
@@ -116,7 +146,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .back{background:var(--dark);color:#fff;font-weight:700}
 .change{background:var(--yel);color:var(--dark);font-weight:800}
 .ghost{background:transparent;color:inherit;text-decoration:underline;min-height:44px;padding:8px}
-.wa{display:inline-flex;align-items:center;gap:10px;justify-content:center;background:var(--dark);color:#fff;font-weight:800;font-size:16px;white-space:nowrap;text-decoration:none;border-radius:999px;min-height:56px;padding:14px 22px;z-index:2;box-shadow:0 6px 0 rgba(13,26,102,.35)}
+.wa{display:inline-flex;align-items:center;gap:10px;justify-content:center;background:var(--dark);color:#fff;font-weight:800;font-size:16px;line-height:1.2;text-align:left;text-decoration:none;border-radius:999px;min-height:56px;padding:14px 22px;z-index:2;box-shadow:0 6px 0 rgba(13,26,102,.35)}
 .wa:focus-visible{outline:4px solid var(--bg);outline-offset:3px}
 .wa svg{width:22px;height:22px;flex:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
